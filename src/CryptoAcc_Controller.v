@@ -11,9 +11,8 @@ module CryptoAcc_Controller (
 /* local parameterization */
 localparam IDLE      = 3'd0,
            Key_INIT  = 3'd1,
-           AES_Round = 3'd2,
-           Data_reg  = 3'd3,
-           Done      = 3'd4;
+           AES_Round = 3'd3,
+           Data_reg  = 3'd2;
 
 
 /* Registers declarations */           
@@ -38,8 +37,7 @@ always @(*) begin
         IDLE:       NS = start ? Key_INIT : IDLE;
         Key_INIT:   NS = key_store_done ? AES_Round : Key_INIT;
         AES_Round:  NS = !aes_done ? AES_Round : Data_reg;
-        Data_reg:   NS = fifo_empty_flag ? Done : key_written ? AES_Round : Done;
-        Done:       NS = IDLE;
+        Data_reg:   NS = fifo_empty_flag ? IDLE : key_written ? AES_Round : IDLE;
         default: NS = IDLE;
     endcase
 end
@@ -88,11 +86,10 @@ always @(*) begin
             busy_flag = 1;
             done_flag = 0;
             start_aes = (!fifo_empty_flag && key_written);
-        end
-        Done: begin
-            busy_flag = 0;
-            done_flag = 1;
-            start_aes = 0;
+            if (fifo_empty_flag) begin
+                busy_flag = 0;
+                done_flag = 1;
+            end
         end
         default: begin
             busy_flag = 0;
