@@ -4,11 +4,11 @@ module MixColumns (
 );
 
 
-function automatic [7:0] mul2 (input [7:0] A);
+function [7:0] mul2 (input [7:0] A);
     mul2 = A[7] ? (({A[6:0], 1'b0}) ^ (8'b00011011)) : ({A[6:0], A[7]});
 endfunction
 
-function automatic [7:0] mul3 (input [7:0] A);
+function [7:0] mul3 (input [7:0] A);
     mul3 = mul2(A) ^ A;
 endfunction
 

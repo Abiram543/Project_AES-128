@@ -1,40 +1,20 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 20.08.2026 19:48:13
-// Design Name: 
-// Module Name: tb_core_top
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
-
 
 module tb_core_top();
-reg crypto_clk, crypto_rstn;                         
-reg start, mode;                                     
-reg key_lock, zeroize, fifo_empty_flag;
-reg [127:0] private_key;                             
-reg [127:0] Data_in;                                 
-wire [127:0] Data_out;                               
-wire busy_flag, done_flag;                            
+reg crypto_clk, crypto_rstn;
+reg start, mode;
+reg zeroize, fifo_empty_flag;
+reg [127:0] private_key;
+reg [127:0] Data_in;
+wire [127:0] Data_out;
+wire busy_flag, done_flag;
 
 Core_top dut(
     .crypto_clk(crypto_clk), 
     .crypto_rstn(crypto_rstn),
     .start(start), 
     .mode(mode),
-    .key_lock(key_lock), 
+    // .key_lock(key_lock), 
     .zeroize(zeroize), 
     .fifo_empty_flag(fifo_empty_flag), 
     .private_key(private_key),
@@ -47,19 +27,26 @@ Core_top dut(
 always #5 crypto_clk = ~crypto_clk;
 
 initial begin
-    crypto_clk = 0; crypto_rstn = 0;
+    crypto_clk = 0; crypto_rstn = 0; mode = 0; zeroize = 0; fifo_empty_flag = 1;
+    start = 0; private_key = 128'h0; Data_in = 128'h0;
     #7;
     crypto_rstn = 1;
     @(negedge crypto_clk);
-    mode = 1; key_lock = 0; zeroize = 0; fifo_empty_flag = 0;
-    start = 1;
+    mode = 1; zeroize = 1; fifo_empty_flag = 0; start = 0;
+    @(negedge crypto_clk);
+    zeroize = 0;
+    @(negedge crypto_clk);
     private_key = 128'h2B7E151628AED2A6ABF7158809CF4F3C;
+    #10;
+    start = 0;
     Data_in = 128'hF69F2445DF4F9B17AD2B417BE66C3710;
-    #135;
-    key_lock = 1;
+    start = 1;
+    #10;
+    start = 0;
+    #125;
     #130;
     Data_in = 128'h6BC1BEE22E409F96E93D7E117393172A;
-    #900;
+    #1500;
     $finish;
 end
 
@@ -68,12 +55,18 @@ initial begin
 end
 
 initial begin
-    #425 mode = 0;
+    #435;
+    #20;
+    mode = 0;
     Data_in = 128'h3ad77bb40d7a3660a89ecaf32466ef97;
+    #10;
+    fifo_empty_flag = 1;
+    // #140;
+    // zeroize = 1;
 end
 
 initial begin
-    $dumpfile("tb_core_top.vcd");
+    $dumpfile("../sim/tb_core_top1.vcd");
     $dumpvars(0, tb_core_top);
 end
 endmodule

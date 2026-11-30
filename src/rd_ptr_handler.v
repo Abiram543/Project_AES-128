@@ -43,7 +43,7 @@ always @(*) begin
 end
 
 // Register the Combo output to avoid Glitch
-DFF #(.ADDR_WIDTH(ADDR_WIDTH)) inst1(.clk(rclk), .rstn(rdrstn), .Din(g_rdptr_temp), .Q(g_rdptr));
+DFF #(.ADDR_WIDTH(ADDR_WIDTH+1)) inst1(.clk(rclk), .rstn(rdrstn), .Din(g_rdptr_temp), .Q(g_rdptr));
 
 // Empty logic
 assign empty = (rdptr == b_wptr);
