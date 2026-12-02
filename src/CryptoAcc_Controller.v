@@ -14,7 +14,6 @@ localparam IDLE      = 3'd0,
            AES_Round = 3'd3,
            Data_reg  = 3'd2;
 
-
 /* Registers declarations */           
 reg [2:0] PS, NS;
 

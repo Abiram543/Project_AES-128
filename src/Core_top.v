@@ -1,7 +1,7 @@
 module Core_top (
     input wire crypto_clk, crypto_rstn,
     input wire start, mode,
-    input wire zeroize, fifo_empty_flag,
+    input wire zeroize, fifo_empty_flag, 
     input wire [127:0] private_key,
     input wire [127:0] Data_in,
     output wire [127:0] Data_out,

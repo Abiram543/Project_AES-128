@@ -1,4 +1,4 @@
-module DFF #(parameter reg [2:0] ADDR_WIDTH = 5)(
+module DFF #(parameter ADDR_WIDTH = 5)(
         input wire clk,
         input wire rstn,
         input wire [ADDR_WIDTH-1:0] Din,

@@ -1,6 +1,5 @@
-`include "src/DFF.v"
 module wr_ptr_handler #(
-    parameter reg [2:0] ADDR_WIDTH = 5
+    parameter ADDR_WIDTH = 5
 ) (
     input wire wclk,
     input wire wrstn,
@@ -45,17 +44,11 @@ always @(*) begin
 end
 
 // Register the Combo output to avoid Glitch
-DFF #(.ADDR_WIDTH(ADDR_WIDTH+1)) inst1 (
-        .clk(wclk),
-        .rstn(wrstn),
-        .Din(gwptr_temp),
-        .Q(g_wptr)
-        );
+DFF #(.ADDR_WIDTH(ADDR_WIDTH+1)) inst1 (.clk(wclk), .rstn(wrstn), .Din(gwptr_temp), .Q(g_wptr));
 
 // Full condition
 always @(*) begin
-    if((b_rptr[ADDR_WIDTH] != wptr[ADDR_WIDTH]) &&
-       (b_rptr[ADDR_WIDTH-1:0] == wptr[ADDR_WIDTH-1:0])) begin
+    if((b_rptr[ADDR_WIDTH] != wptr[ADDR_WIDTH]) && (b_rptr[ADDR_WIDTH-1:0] == wptr[ADDR_WIDTH-1:0])) begin
         full = 1'b1;
     end
     else begin
