@@ -23,13 +23,9 @@ wire [127:0] temp_reg_in, temp_reg_out;
 
 
 // Datapath modules instantiation
-//-----------------------------------------------------------------------------------------------------
+
 /*Input registers*/
 Reg_128 I1(.crypto_clk(crypto_clk), .crypto_rstn(crypto_rstn), .zeroize(zeroize), .D_in(Din_reg), .D_out(Dout_reg));
-
-//Reg_1   I2(.crypto_clk(crypto_clk), .crypto_rstn(crypto_rstn), .D_in(mode_in), .D_out(mode_out));
-
-//Reg_128 I3(.crypto_clk(crypto_clk), .crypto_rstn(crypto_rstn), .D_in(key_in_reg), .D_out(key_out_reg));
 
 // Ecryption Round Transformations//
 /*Add Round Key*/
@@ -60,17 +56,9 @@ InvMixColumns U7(.A(IMC_A), .Q(IMC_Q));
 //State Register//
 Reg_128 O1(.crypto_clk(crypto_clk), .crypto_rstn(crypto_rstn), .zeroize(zeroize), .D_in(state_in), .D_out(state_reg));
 
-//----------------------------------------------------------------------------------------------------------
-
 //wire connection logic//
 assign Din_reg = Data_sel ? Data_in :   // Registering the input data (If I change the data in mid_operation it won't affect the functionality)
                      Dout_reg;
-
-//assign mode_in = mode_sel ? mode :      // Registering the mode (If I change the mode in mid_operation it won't affect the functionality)
-//                     mode_out;
-
-//assign key_in_reg = key_sel ? key_in :      // Registering the key which is from the key Storage Register (Input to this module & Output from the Key scheduler module)
-//                    key_out_reg;
 
 assign ARK_A = (ARK_sel == 2'd1) ? Dout_reg :  // Encryption:  round0 Data in --> AddRoundKey
                (ARK_sel == 2'd2) ? MC_Q :          // Encryption: Round 1-9 MixColumns --> AddRoundKey
@@ -105,5 +93,7 @@ assign state_in = (state_sel == 2'd1) ? ARK_Q :     // Encryption: All rounds
 assign temp_reg_in = out_sel ? state_reg : temp_reg_out;    // Output Registering
 assign Data_out = temp_reg_out;
 
+// Output registering
 Reg_128 O2(.crypto_clk(crypto_clk), .crypto_rstn(crypto_rstn), .zeroize(zeroize), .D_in(temp_reg_in), .D_out(temp_reg_out));
+
 endmodule

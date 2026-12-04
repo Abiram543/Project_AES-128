@@ -14,6 +14,7 @@ localparam IDLE      = 3'd0,
            AES_Round = 3'd3,
            Data_reg  = 3'd2;
 
+
 /* Registers declarations */           
 reg [2:0] PS, NS;
 
@@ -40,28 +41,6 @@ always @(*) begin
         default: NS = IDLE;
     endcase
 end
-
-/* Next process logic */
-//assign next_process = !fifo_empty_flag && !aes_done;     // The next process value direct opp. of the empty_flag value of the Tx FIFO.
-
-//reg [3:0] count;
-///* Counter for 11 cycles 0-11*/
-//always @(posedge crypto_clk or negedge crypto_rstn) begin
-//    if (!crypto_rstn) begin
-//        count <= 'b0;
-//    end
-//    else if(PS == AES_Round) begin
-//        if (count11) begin
-//            count <= 'b0;
-//        end
-//        else begin
-//            count <= count;
-//        end
-//    end
-//    else count <= 'b0;
-//end
-//// Temporory assignment for this equality comparator//
-//assign count11 = (count == 4'd11);
 
 // Control signals generation //
 always @(*) begin

@@ -1,6 +1,5 @@
 module Key_scheduler (
     input wire crypto_clk, crypto_rstn,
-    input wire mode, 
     input wire start, zeroize,
     input wire [127:0] Key,     // Original private key
     input wire [3:0] Rd_Addr,
@@ -29,7 +28,6 @@ Key_Controller Key_Ctrl(.crypto_clk(crypto_clk),
 
 Key_Datapath Key_Dpt(.crypto_clk(crypto_clk), 
                      .crypto_rstn(crypto_rstn), 
-                     .mode(mode), 
                      .key_reg_sel(key_reg_sel), 
                      .KE_sel(KE_sel), 
                      .write_en(write_en), 

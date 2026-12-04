@@ -17,7 +17,6 @@ wire read_en;
 Key_scheduler U1(.crypto_clk(crypto_clk), 
                  .crypto_rstn(crypto_rstn), 
                  .start(start), 
-                 .mode(mode),  
                  .zeroize(zeroize), 
                  .Key(private_key),  
                  .key_store_done(key_store_done), 
