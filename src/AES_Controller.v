@@ -1,4 +1,4 @@
-module AES_Controller_v2 (
+module AES_Controller (
     input wire crypto_clk, crypto_rstn,
     input wire start,            // Start the AES process
     input wire mode,            // mode = 1 --> Encryption, mode = 0 --> Decryption

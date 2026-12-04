@@ -1,6 +1,6 @@
 module KeyExpansion (
     input wire [127:0] key_in,
-    input wire [3:0] roundVal,
+    input wire [4:0] roundVal,
     output wire [127:0] key_out
 );
 wire [31:0] w0, w1, w2, w3, gout;
